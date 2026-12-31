@@ -585,6 +585,6 @@ $('#vid').onclick=verTablero;$('#tbl').onclick=verTablero;$('#ay').onclick=()=>{
 addEventListener('keydown',e=>{if(e.key=='Escape'){$('#sel').hidden=true}if($('#pan').hidden&&$('#sel').hidden&&$('#fin').hidden&&/^[1-5]$/.test(e.key)&&S.man[e.key-1])elegir(S.man[e.key-1].u)});
 let g=null;try{g=JSON.parse(localStorage.getItem('mazmorra7'));if(g&&!g.v2){g.v2=1;if(g.g&&g.fase=='turno'){const l=(g.jefe?J[0]:L[g.ruta[g.ti]]).slice(1);g.en=g.en.filter(e=>e.k!='barril');g.g=l.map((r,y)=>[...r].map((c,x)=>'Cf'.includes(c)&&g.g[y][x]=='.'?'.':'1234'.includes(c)?'ijkl'[c-1]:c=='E'?'e':c=='B'?'.':'#o'.includes(c)&&(g.x==x&&g.y==y||g.en.some(e=>e.x==x&&e.y==y))?'.':c))}}}catch(e){}
 const quien=k=>C[k]||E[k];
-if(g&&!g.fin&&g.g&&g.man&&g.pw&&g.hab&&[...g.maz,...g.man,...g.des].every(c=>quien(c.k))){S=g;abrir();if(S.fase=='elige')intro();else if(S.fase!='mercado')avisar('Seguís la partida donde la dejaste')}else{empezar();intro()}
+if(g&&!g.fin&&!g.ini&&g.g&&g.man&&g.pw&&g.hab&&[...g.maz,...g.man,...g.des].every(c=>quien(c.k))){S=g;abrir();if(S.fase=='elige')intro();else if(S.fase!='mercado')avisar('Seguís la partida donde la dejaste')}else{empezar();intro()}
 window.J_={get S(){return S},act,empezar};
 </script></body></html>
